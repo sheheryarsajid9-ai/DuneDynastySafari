@@ -328,19 +328,7 @@
           </div>
         </div>
 
-        <!-- Swap Button Divider -->
-        <div class="flex items-center justify-center -my-3 relative z-10">
-          <button
-            type="button"
-            onclick="swapConverterFocus()"
-            title="Swap AED / USD"
-            class="w-11 h-11 rounded-full bg-sandGold text-obsidian shadow-lg hover:scale-105 active:scale-95 transition flex items-center justify-center border-4 border-charcoal"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-            </svg>
-          </button>
-        </div>
+        <div class="h-3"></div>
 
         <!-- USD Input Card -->
         <div class="bg-obsidian/90 border border-sandGold/30 rounded-2xl p-4 focus-within:border-sandGold transition">
@@ -397,6 +385,21 @@
             <button type="button" onclick="setConverterPreset('USD', 100)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">$100 USD</button>
             <button type="button" onclick="setConverterPreset('USD', 500)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">$500 USD</button>
           </div>
+        </div>
+        <!-- Pay-in currency + trip calculation + CTA -->
+        <div class="mt-6 pt-5 border-t border-sandGold/20 space-y-3">
+          <label for="conv-currency" class="block text-xs font-semibold uppercase tracking-wider text-sandLight">Select Currency &amp; Calculate My Trip</label>
+          <div class="flex gap-2">
+            <select id="conv-currency" class="bg-obsidian border border-sandGold/35 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-sandGold">
+              <option value="AED">AED – UAE Dirham</option>
+              <option value="USD">USD – US Dollar</option>
+            </select>
+            <button type="button" onclick="calculateTripInCurrency()" class="btn-gold flex-1 px-4 py-3 rounded-xl font-bold text-sm">Calculate Trip</button>
+          </div>
+          <div id="conv-trip-result" class="hidden p-3.5 rounded-xl bg-duneDark/80 border border-sandGold/25 text-xs text-stone-300 space-y-1"></div>
+          <a href="#" class="cta-btn flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-200 font-bold text-sm transition" target="_blank" rel="noopener">
+            💬 Chat / Call Us to Book
+          </a>
         </div>
       </div>
 
@@ -619,6 +622,7 @@
         <button onclick="copyBookingSummary()" class="btn-gold flex-1 py-3 rounded-xl font-bold text-sm">
           Copy Booking Summary
         </button>
+        <a href="#" class="cta-btn px-5 py-3 rounded-xl border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 text-sm font-bold text-center" target="_blank" rel="noopener">💬 Contact Us</a>
         <button onclick="closeBookingModal()" class="px-5 py-3 rounded-xl border border-sandGold/35 text-stone-300 hover:text-white text-sm font-semibold">
           Done
         </button>
@@ -674,6 +678,30 @@
 
       <!-- View 2: Full Package Management Dashboard -->
       <div id="admin-dashboard-view" class="hidden p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-8">
+        <!-- CTA number -->
+        <div class="bg-obsidian/90 border border-sandGold/30 rounded-2xl p-5">
+          <h4 class="font-serif text-xl font-bold text-sandLight">Booking CTA Number</h4>
+          <p class="text-xs text-stone-400 mt-1">Shown on the "Chat / Call Us" buttons (opens WhatsApp). Use international format, e.g. +971501234567.</p>
+          <div class="flex flex-col sm:flex-row gap-2 mt-3">
+            <input id="cta-number-input" type="tel" placeholder="+971 50 123 4567" class="flex-1 bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+            <button type="button" onclick="saveCtaNumber()" class="btn-gold px-5 py-2.5 rounded-xl font-bold text-sm">Save Number</button>
+          </div>
+        </div>
+
+        <!-- Revenue summary -->
+        <div class="bg-obsidian/90 border border-sandGold/30 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="font-serif text-xl font-bold text-sandLight">Booking Tracker &amp; Revenue</h4>
+            <button type="button" onclick="clearBookings()" class="text-xs px-3 py-1.5 rounded-lg border border-red-400/40 text-red-300 hover:bg-red-500/20">Clear All Bookings</button>
+          </div>
+          <div id="revenue-summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left text-stone-300">
+              <thead class="text-sandGold uppercase tracking-wider"><tr><th class="py-2 pr-3">Ref</th><th class="pr-3">Package</th><th class="pr-3">Date</th><th class="pr-3">Guests</th><th class="pr-3">Total</th><th class="pr-3">Status</th><th></th></tr></thead>
+              <tbody id="bookings-body"></tbody>
+            </table>
+          </div>
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <!-- Left Form: Create or Edit Package -->
           <form id="admin-package-form" onsubmit="saveAdminPackage(event)" class="lg:col-span-6 bg-obsidian/90 border border-sandGold/30 rounded-2xl p-5 space-y-4">
@@ -1037,16 +1065,6 @@
       }
     }
 
-    function swapConverterFocus() {
-      const aedInput = document.getElementById('conv-aed-input');
-      const usdInput = document.getElementById('conv-usd-input');
-      const currentAed = parseFloat(aedInput.value) || 0;
-      // Swap values logically: take current AED numeric value as USD and convert
-      usdInput.value = currentAed;
-      handleCurrencyInput('USD');
-      showToast('Swapped AED ↔ USD input values');
-    }
-
     // =========================================================================
     // INTERACTIVE TRIP CALCULATOR
     // =========================================================================
@@ -1215,6 +1233,8 @@
       const data = getTripCalculationData();
       const refCode = 'DXB-' + Math.floor(1000 + Math.random() * 9000);
       document.getElementById('booking-ref-code').textContent = refCode;
+      recordBooking(refCode, data);
+      updateCtaButtons();
 
       const addonsText = data.addons.length > 0
         ? data.addons.map(a => a.label).join(', ')
@@ -1331,6 +1351,7 @@
         dashView.classList.remove('hidden');
         logoutBtn.classList.remove('hidden');
         renderAdminPackagesList();
+        renderAdminBookings();
       } else {
         loginView.classList.remove('hidden');
         dashView.classList.add('hidden');
@@ -1491,6 +1512,71 @@
         </div>
       `).join('');
     }
+
+
+    // ===== CTA number, trip-in-currency, bookings tracker =====
+    const CTA_KEY = 'dune_majesty_cta_v1', BOOK_KEY = 'dune_majesty_bookings_v1', COMMISSION = 0.10;
+    let bookings = [];
+    function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function getCta() { return lsGet(CTA_KEY, ''); }
+    function updateCtaButtons() {
+      const num = getCta().replace(/[^\d]/g, '');
+      document.querySelectorAll('.cta-btn').forEach(a => {
+        if (num) { a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hello Dune & Majesty, I would like to book a desert safari.'); a.removeAttribute('onclick'); }
+        else { a.href = '#'; a.onclick = e => { e.preventDefault(); showToast('Booking number not set yet. Admin can add it in the Admin Portal.', 'error'); }; }
+      });
+    }
+    function saveCtaNumber() {
+      const v = document.getElementById('cta-number-input').value.trim();
+      if (v.replace(/[^\d]/g, '').length < 7) { showToast('Enter a valid phone number.', 'error'); return; }
+      lsSet(CTA_KEY, v); updateCtaButtons(); showToast('CTA number saved');
+    }
+    function calculateTripInCurrency() {
+      const cur = document.getElementById('conv-currency').value;
+      const d = getTripCalculationData();
+      const fmt = aed => cur === 'USD' ? '$' + (aed * AED_TO_USD).toFixed(2) + ' USD' : 'AED ' + Math.round(aed).toLocaleString();
+      const box = document.getElementById('conv-trip-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="flex justify-between"><span>${escapeHtml(d.selectedPkg.title)}</span><span class="text-white font-semibold">${d.adults} Adults, ${d.children} Children</span></div>
+        <div class="flex justify-between"><span>Vehicle</span><span class="text-white text-right">${escapeHtml(d.vehicleLabel)}</span></div>
+        ${d.groupDiscountAED > 0 ? `<div class="flex justify-between text-emerald-400"><span>Group discount</span><span>-${fmt(d.groupDiscountAED)}</span></div>` : ''}
+        <div class="flex justify-between pt-1 text-base"><span class="font-bold text-white">Trip Total (${cur})</span><span class="font-bold text-sandGold">${fmt(d.grandTotalAED)}</span></div>`;
+    }
+    function loadBookings() { bookings = lsGet(BOOK_KEY, []); }
+    function recordBooking(refCode, d) {
+      bookings.unshift({ ref: refCode, pkg: d.selectedPkg.title, date: d.date, adults: d.adults, children: d.children,
+        vehicle: d.vehicleLabel, pickup: d.pickup, totalAED: Math.round(d.grandTotalAED * 100) / 100, status: 'Pending', createdAt: new Date().toISOString() });
+      lsSet(BOOK_KEY, bookings);
+    }
+    function setBookingStatus(ref, status) {
+      const b = bookings.find(x => x.ref === ref); if (b) { b.status = status; lsSet(BOOK_KEY, bookings); renderAdminBookings(); }
+    }
+    function deleteBooking(ref) { bookings = bookings.filter(x => x.ref !== ref); lsSet(BOOK_KEY, bookings); renderAdminBookings(); }
+    function clearBookings() { if (!bookings.length) return; bookings = []; lsSet(BOOK_KEY, bookings); renderAdminBookings(); showToast('All bookings cleared'); }
+    function renderAdminBookings() {
+      const input = document.getElementById('cta-number-input'); if (input && !input.value) input.value = getCta();
+      const active = bookings.filter(b => b.status !== 'Cancelled');
+      const rev = active.reduce((t, b) => t + b.totalAED, 0), kept = rev * COMMISSION;
+      const card = (label, aed, accent) => `<div class="p-3.5 rounded-xl bg-charcoal border border-sandGold/20"><div class="text-[11px] text-stone-400">${label}</div><div class="font-serif text-lg font-bold ${accent}">${aed}</div></div>`;
+      const money = a => `AED ${Math.round(a).toLocaleString()} <span class="text-xs text-stone-400 font-sans">($${(a * AED_TO_USD).toFixed(2)})</span>`;
+      document.getElementById('revenue-summary').innerHTML =
+        card('Trips Booked (excl. cancelled)', active.length + ' of ' + bookings.length, 'text-white') +
+        card('Total Revenue', money(rev), 'text-sandGold') +
+        card('Our 10% Earnings', money(kept), 'text-emerald-300') +
+        card('Remaining 90% (partner/driver payout)', money(rev - kept), 'text-sandLight');
+      document.getElementById('bookings-body').innerHTML = bookings.length ? bookings.map(b => `
+        <tr class="border-t border-sandGold/10">
+          <td class="py-2 pr-3 font-mono text-sandGold">${escapeHtml(b.ref)}</td>
+          <td class="pr-3">${escapeHtml(b.pkg)}</td><td class="pr-3">${escapeHtml(b.date)}</td>
+          <td class="pr-3">${b.adults}A / ${b.children}C</td>
+          <td class="pr-3 text-white font-semibold">AED ${Math.round(b.totalAED).toLocaleString()}</td>
+          <td class="pr-3"><select onchange="setBookingStatus('${b.ref}', this.value)" class="bg-charcoal border border-sandGold/30 rounded-lg px-2 py-1 text-xs text-white">
+            ${['Pending', 'Confirmed', 'Completed', 'Cancelled'].map(st => `<option ${st === b.status ? 'selected' : ''}>${st}</option>`).join('')}</select></td>
+          <td><button onclick="deleteBooking('${b.ref}')" class="text-red-300 hover:text-red-200">✕</button></td>
+        </tr>`).join('') : '<tr><td colspan="7" class="py-4 text-center text-stone-500">No trips booked yet. Bookings appear here when guests click “Reserve This Safari”.</td></tr>';
+    }
+    document.addEventListener('DOMContentLoaded', () => { loadBookings(); updateCtaButtons(); });
 
     // =========================================================================
     // UTILITIES (HTML ESCAPE & CUSTOM TOAST NOTIFICATIONS)
