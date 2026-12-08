@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dune &amp; Majesty | Luxury Dubai Desert Safaris</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F0D0B',
+            charcoal: '#181410',
+            duneDark: '#231C16',
+            sandGold: '#D4AF37',
+            sandLight: '#F3E5AB',
+            terracotta: '#C85A32',
+            amberGlow: '#E88D34'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F0D0B;
+      color: #F7F3EC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(35, 28, 22, 0.82), rgba(20, 16, 13, 0.92));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(200, 90, 50, 0.08));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5E09B 0%, #D4AF37 50%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #E2C044 0%, #C59B27 100%);
+      color: #0F0D0B;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0F0D0B; }
+    ::-webkit-scrollbar-thumb { background: #3A2E24; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    /* Remove number input arrows */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sandGold selection:text-obsidian">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-sandGold/20 bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sandGold to-terracotta p-0.5 shadow-lg">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 text-sandGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 18c4-5 8-5 12 0s6 3 8 0" stroke-linecap="round"/>
+              <path d="M4 14c3.5-4 7-4 10.5 0" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="17" cy="7" r="3" fill="#D4AF37" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-wide gold-gradient-text block leading-tight">DUNE &amp; MAJESTY</span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-amber-200/70 block">Dubai Desert Expeditions</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-300">
+        <a href="#packages" class="hover:text-sandGold transition">Safari Packages</a>
+        <a href="#fleet" class="hover:text-sandGold transition">4x4 V8 Fleet</a>
+        <a href="#converter-section" class="hover:text-sandGold transition">AED ↔ USD Converter</a>
+        <a href="#calculator" class="hover:text-sandGold transition">Trip Calculator</a>
+      </nav>
+
+      <!-- Global Currency Switcher + Admin Access -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Global Display Currency Pill -->
+        <div class="flex items-center bg-charcoal border border-sandGold/30 rounded-full p-1 text-xs font-semibold">
+          <button id="global-curr-aed" onclick="setGlobalCurrency('AED')" class="px-2.5 py-1 rounded-full bg-sandGold text-obsidian transition">AED</button>
+          <button id="global-curr-usd" onclick="setGlobalCurrency('USD')" class="px-2.5 py-1 rounded-full text-stone-300 hover:text-white transition">USD</button>
+        </div>
+
+        <!-- Admin Portal Button -->
+        <button onclick="openAdminModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-sandGold/40 bg-duneDark/80 hover:bg-sandGold/20 text-sandLight text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4 text-sandGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+          <span class="hidden sm:inline">Admin Portal</span>
+          <span class="sm:hidden">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Embedded Panoramic Sunset Dunes & 4x4 Convoy Artwork -->
+  <section id="top" class="relative overflow-hidden border-b border-sandGold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-gold text-xs font-semibold tracking-wider uppercase text-sandLight">
+            <span class="w-2 h-2 rounded-full bg-sandGold animate-pulse"></span>
+            Lahbab Red Dunes • Dubai, UAE
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] text-white">
+            Conquer the <span class="gold-gradient-text">Golden Dunes</span> in Royal V8 Comfort
+          </h1>
+          <p class="text-stone-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            Experience bespoke Arabian desert expeditions aboard our flagship <strong class="text-sandLight">Toyota Land Cruiser 300</strong> and <strong class="text-sandLight">Nissan Patrol Platinum</strong> fleet. Sunrise thrills, sunset falconry, and starlit Bedouin camps.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#packages" class="btn-gold px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg">
+              Explore 3 Safari Packages
+            </a>
+            <a href="#calculator" class="px-6 py-3.5 rounded-xl border border-sandGold/40 bg-charcoal/80 hover:bg-duneDark text-sandLight font-semibold text-sm sm:text-base transition">
+              Calculate Trip Cost
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sandGold/15">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-sandGold">4.98★</div>
+              <div class="text-xs text-stone-400">3,400+ Verified Guests</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-sandGold">100%</div>
+              <div class="text-xs text-stone-400">V8 Land Cruiser &amp; Patrol</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-sandGold">DTCM</div>
+              <div class="text-xs text-stone-400">Licensed Safari Marshals</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded High-Detail Panoramic Desert Sunset + 4x4 Convoy Illustration -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border border-sandGold/30 shadow-2xl shadow-terracotta/20 bg-charcoal">
+            <svg viewBox="0 0 800 560" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dubai Red Sand Dunes at Sunset with Toyota Land Cruiser and Nissan Patrol">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#191018"/>
+                  <stop offset="35%" stop-color="#5C2626"/>
+                  <stop offset="70%" stop-color="#C85A32"/>
+                  <stop offset="100%" stop-color="#F4B254"/>
+                </linearGradient>
+                <radialGradient id="sunGlow" cx="50%" cy="52%" r="42%">
+                  <stop offset="0%" stop-color="#FFF4C2" stop-opacity="1"/>
+                  <stop offset="35%" stop-color="#F6B94C" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#C85A32" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="duneBack" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D97B38"/>
+                  <stop offset="100%" stop-color="#8C3B1E"/>
+                </linearGradient>
+                <linearGradient id="duneMid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E8944A"/>
+                  <stop offset="55%" stop-color="#B54D26"/>
+                  <stop offset="100%" stop-color="#5C2212"/>
+                </linearGradient>
+                <linearGradient id="duneFront" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F0A559"/>
+                  <stop offset="45%" stop-color="#C2582B"/>
+                  <stop offset="100%" stop-color="#3B150B"/>
+                </linearGradient>
+                <linearGradient id="duneShadow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2D1009" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#6B2714" stop-opacity="0.35"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Sunset Sky -->
+              <rect width="800" height="560" fill="url(#skyGrad)"/>
+              <circle cx="430" cy="265" r="210" fill="url(#sunGlow)"/>
+              <circle cx="430" cy="265" r="64" fill="#FFF2B2" opacity="0.95"/>
+
+              <!-- Distant Dubai Skyline Silhouette -->
+              <g fill="#2A1215" opacity="0.45">
+                <rect x="95" y="232" width="10" height="45"/>
+                <polygon points="122,165 126,165 130,277 118,277"/>
+                <rect x="123" y="142" width="2" height="25"/>
+                <rect x="142" y="218" width="14" height="59"/>
+                <rect x="164" y="236" width="12" height="41"/>
+              </g>
+
+              <!-- Far Rolling Dunes -->
+              <path d="M0,285 Q180,235 370,278 T800,260 L800,420 L0,420 Z" fill="url(#duneBack)"/>
+              <path d="M0,285 Q180,235 370,278 L280,340 L0,330 Z" fill="url(#duneShadow)" opacity="0.45"/>
+
+              <!-- Oasis Palm Trees on Mid Ridge -->
+              <g transform="translate(650, 240)" fill="#240F0A">
+                <path d="M12,55 Q15,28 10,8" stroke="#240F0A" stroke-width="4" fill="none"/>
+                <path d="M10,8 Q-8,2 -18,14 M10,8 Q-5,-6 -16,0 M10,8 Q25,-4 35,8 M10,8 Q26,6 32,20 M10,8 Q8,-10 18,-14" stroke="#240F0A" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <g transform="translate(26, 10) scale(0.75)">
+                  <path d="M12,55 Q10,28 14,8" stroke="#240F0A" stroke-width="4" fill="none"/>
+                  <path d="M14,8 Q-4,2 -14,14 M14,8 Q28,-4 38,8 M14,8 Q28,8 34,20" stroke="#240F0A" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- Mid-ground Sweeping Red Dune -->
+              <path d="M0,345 Q260,270 510,340 T800,315 L800,560 L0,560 Z" fill="url(#duneMid)"/>
+              <!-- Crisp Dune Crest Shadow -->
+              <path d="M265,303 Q400,322 510,340 L445,420 L215,385 Z" fill="url(#duneShadow)"/>
+
+              <!-- Foreground Dramatic Dune Crest -->
+              <path d="M0,415 C190,355 360,445 560,395 C670,368 745,382 800,398 L800,560 L0,560 Z" fill="url(#duneFront)"/>
+              <!-- Shaded Slope of Foreground Dune -->
+              <path d="M0,415 C140,382 260,425 385,432 L290,560 L0,560 Z" fill="#2A0E07" opacity="0.68"/>
+
+              <!-- Sand Rooster-Tail Spray behind Lead 4x4 -->
+              <path d="M355,392 Q315,368 292,382 Q325,388 345,398 Z" fill="#FAD29B" opacity="0.65"/>
+              <circle cx="315" cy="378" r="3" fill="#FFE6BD" opacity="0.8"/>
+              <circle cx="302" cy="383" r="2.5" fill="#FFE6BD" opacity="0.7"/>
+
+              <!-- Hero 4x4 SUV Climbing Dune Crest (White Pearl Land Cruiser / Patrol Silhouette with Details) -->
+              <g transform="translate(365, 342) rotate(-9)">
+                <!-- Shadow under vehicle -->
+                <ellipse cx="68" cy="48" rx="64" ry="8" fill="#1C0904" opacity="0.75"/>
+                <!-- Main SUV Body -->
+                <path d="M12,34 L16,16 Q20,10 30,10 L86,10 Q96,10 103,18 L124,22 Q130,24 130,31 L130,38 L10,38 Z" fill="#F8F5EE" stroke="#D4AF37" stroke-width="1"/>
+                <!-- Tinted Windows -->
+                <path d="M24,14 L46,14 L46,23 L20,23 Z" fill="#1C1917"/>
+                <path d="M50,14 L74,14 L74,23 L50,23 Z" fill="#1C1917"/>
+                <path d="M78,14 L94,14 L101,23 L78,23 Z" fill="#1C1917"/>
+                <!-- Gold Side Trim & Roof Rack -->
+                <line x1="26" y1="9" x2="88" y2="9" stroke="#D4AF37" stroke-width="2"/>
+                <line x1="18" y1="30" x2="122" y2="30" stroke="#D4AF37" stroke-width="1.3"/>
+                <!-- LED Headlight Beam -->
+                <polygon points="130,25 185,14 185,38 130,30" fill="#FFF3B0" opacity="0.28"/>
+                <circle cx="127" cy="26" r="2.5" fill="#FFFBEB"/>
+                <!-- Spare Tire on Rear -->
+                <rect x="6" y="17" width="6" height="17" rx="2" fill="#292524"/>
+                <!-- Off-Road Wheels -->
+                <g transform="translate(32, 39)">
+                  <circle r="11" fill="#18181B" stroke="#44403C" stroke-width="2"/>
+                  <circle r="5" fill="#D4AF37"/>
+                </g>
+                <g transform="translate(104, 39)">
+                  <circle r="11" fill="#18181B" stroke="#44403C" stroke-width="2"/>
+                  <circle r="5" fill="#D4AF37"/>
+                </g>
+              </g>
+
+              <!-- Second Convoy 4x4 on Distant Ridge -->
+              <g transform="translate(175, 294) scale(0.45) rotate(6)">
+                <path d="M12,34 L16,16 Q20,10 30,10 L86,10 Q96,10 103,18 L124,22 L130,38 L10,38 Z" fill="#1E1B18"/>
+                <circle cx="32" cy="39" r="10" fill="#0C0A09"/>
+                <circle cx="104" cy="39" r="10" fill="#0C0A09"/>
+              </g>
+
+              <!-- Caption Overlay Strip -->
+              <rect x="24" y="492" width="335" height="44" rx="12" fill="#0F0D0B" fill-opacity="0.78" stroke="#D4AF37" stroke-opacity="0.4"/>
+              <text x="42" y="519" fill="#F3E5AB" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">
+                Lahbab High Dunes • Sunset Convoy Expedition
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safari Packages Section (Dynamically Rendered from State / LocalStorage) -->
+  <section id="packages" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-sandGold">Curated Desert Experiences</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">Signature Safari Packages</h2>
+        <p class="text-stone-400 mt-3 max-w-2xl">
+          Every safari includes door-to-door Dubai hotel pickup in air-conditioned V8 4x4 vehicles, sandboarding, and licensed desert marshals. Prices update automatically when switching between AED and USD.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openAdminModal()" class="text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-sandGold/35 text-sandLight hover:bg-sandGold/15 transition">
+          + Manage / Add Packages (Admin)
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Grid of Safari Packages -->
+    <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Populated by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Flagship 4x4 Fleet Showcase (Toyota Land Cruiser & Nissan Patrol Embedded Graphics) -->
+  <section id="fleet" class="py-16 border-y border-sandGold/15 bg-charcoal/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-sandGold">Dune-Tuned Engineering</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Our Flagship 4x4 Desert Fleet</h2>
+        <p class="text-stone-400 mt-3 text-sm sm:text-base">
+          Outfitted with custom desert suspension, roll-cage safety reinforcement, deflated high-flotation sand tires, and chilled leather cabins.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Vehicle 1: Toyota Land Cruiser 300 GR-Sport / V8 -->
+        <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative bg-gradient-to-b from-amber-950/60 to-obsidian p-4">
+            <svg viewBox="0 0 640 310" class="w-full h-auto rounded-2xl" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="lcSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#291711"/>
+                  <stop offset="60%" stop-color="#9E4722"/>
+                  <stop offset="100%" stop-color="#E89D42"/>
+                </linearGradient>
+                <linearGradient id="lcSand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E5984B"/>
+                  <stop offset="100%" stop-color="#6E2C14"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="310" fill="url(#lcSky)"/>
+              <!-- Desert Dunes -->
+              <path d="M0,185 Q180,145 360,185 T640,170 L640,310 L0,310 Z" fill="#B85328"/>
+              <path d="M0,220 C210,180 420,245 640,205 L640,310 L0,310 Z" fill="url(#lcSand)"/>
+              <!-- Sand Kickup -->
+              <path d="M135,232 Q85,205 55,222 Q95,228 122,238 Z" fill="#FDE0B6" opacity="0.7"/>
+              <!-- Detailed White Pearl Land Cruiser 300 -->
+              <g transform="translate(155, 118) rotate(-5)">
+                <ellipse cx="170" cy="118" rx="155" ry="16" fill="#1C0904" opacity="0.75"/>
+                <!-- Chassis & Muscular Fenders -->
+                <path d="M24,84 L34,34 Q42,20 68,20 L215,20 Q238,20 256,42 L312,50 Q328,55 328,74 L328,92 L20,92 Z" fill="#FAF8F5" stroke="#D4AF37" stroke-width="1.5"/>
+                <!-- Hood Bulge -->
+                <path d="M235,42 L310,49 L240,52 Z" fill="#E7E2D8"/>
+                <!-- Windows -->
+                <path d="M52,28 L108,28 L108,52 L44,52 Z" fill="#181512"/>
+                <path d="M118,28 L178,28 L178,52 L118,52 Z" fill="#181512"/>
+                <path d="M188,28 L230,28 L248,52 L188,52 Z" fill="#181512"/>
+                <!-- Bold Horizontal Grille & LEDs -->
+                <rect x="316" y="54" width="12" height="24" rx="2" fill="#27272A"/>
+                <line x1="316" y1="60" x2="328" y2="60" stroke="#D4AF37" stroke-width="2"/>
+                <line x1="316" y1="66" x2="328" y2="66" stroke="#D4AF37" stroke-width="2"/>
+                <rect x="308" y="52" width="16" height="6" rx="2" fill="#FFFBEB"/>
+                <!-- Side Step & Gold Accent -->
+                <rect x="65" y="92" width="195" height="6" rx="2" fill="#292524"/>
+                <line x1="42" y1="70" x2="305" y2="70" stroke="#D4AF37" stroke-width="1.5"/>
+                <!-- Desert Flag Whip -->
+                <line x1="35" y1="34" x2="22" y2="-18" stroke="#D4AF37" stroke-width="2"/>
+                <polygon points="22,-18 42,-12 24,-6" fill="#C85A32"/>
+                <!-- Front & Rear Off-Road Wheels -->
+                <g transform="translate(82, 95)">
+                  <circle r="28" fill="#141414" stroke="#3F3F46" stroke-width="3"/>
+                  <circle r="15" fill="#27272A" stroke="#D4AF37" stroke-width="2"/>
+                  <circle r="5" fill="#D4AF37"/>
+                </g>
+                <g transform="translate(264, 95)">
+                  <circle r="28" fill="#141414" stroke="#3F3F46" stroke-width="3"/>
+                  <circle r="15" fill="#27272A" stroke="#D4AF37" stroke-width="2"/>
+                  <circle r="5" fill="#D4AF37"/>
+                </g>
+              </g>
+              <rect x="18" y="18" width="215" height="30" rx="8" fill="#0F0D0B" fill-opacity="0.75" stroke="#D4AF37" stroke-opacity="0.4"/>
+              <text x="30" y="38" fill="#F3E5AB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">TOYOTA LAND CRUISER 300</text>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-2xl font-bold text-white">Toyota Land Cruiser V8 / 300</h3>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-sandGold/20 text-sandGold font-semibold">Twin-Turbo 4WD</span>
+              </div>
+              <p class="text-stone-400 text-sm leading-relaxed">
+                The undisputed King of the Arabian Desert. Equipped with Multi-Terrain Select, Kinetic Dynamic Suspension, and seating for up to 6 guests in perforated leather comfort.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-4 mt-4 border-t border-sandGold/15 text-xs text-stone-300">
+              <div><span class="text-sandGold font-bold block">409 HP</span>Twin-Turbo Torque</div>
+              <div><span class="text-sandGold font-bold block">6 Guests</span>VIP Leather Cabin</div>
+              <div><span class="text-sandGold font-bold block">4-Zone AC</span>Chilled Cooler Box</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle 2: Nissan Patrol V8 Platinum / Nismo -->
+        <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative bg-gradient-to-b from-stone-900 to-obsidian p-4">
+            <svg viewBox="0 0 640 310" class="w-full h-auto rounded-2xl" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="npSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#17131C"/>
+                  <stop offset="55%" stop-color="#7A3326"/>
+                  <stop offset="100%" stop-color="#D9823B"/>
+                </linearGradient>
+                <linearGradient id="npSand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D9833B"/>
+                  <stop offset="100%" stop-color="#572010"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="310" fill="url(#npSky)"/>
+              <circle cx="515" cy="82" r="34" fill="#FDE68A" opacity="0.85"/>
+              <!-- Dunes -->
+              <path d="M0,180 Q210,140 420,182 T640,162 L640,310 L0,310 Z" fill="#9C4121"/>
+              <path d="M0,215 C190,185 395,235 640,198 L640,310 L0,310 Z" fill="url(#npSand)"/>
+              <!-- Sand Spray -->
+              <path d="M142,235 Q92,212 62,226 Q102,232 128,242 Z" fill="#FCD39A" opacity="0.65"/>
+              <!-- Detailed Obsidian Black & Red Accent Nissan Patrol V8 -->
+              <g transform="translate(155, 118) rotate(-4)">
+                <ellipse cx="170" cy="118" rx="155" ry="16" fill="#120603" opacity="0.8"/>
+                <!-- Muscular Patrol Body -->
+                <path d="M22,84 L32,32 Q42,18 70,18 L212,18 Q236,18 255,40 L314,48 Q330,54 330,74 L330,92 L20,92 Z" fill="#1C1917" stroke="#D4AF37" stroke-width="1.5"/>
+                <!-- Nismo / Desert Crimson Lower Trim -->
+                <path d="M24,84 L326,84 L326,91 L24,91 Z" fill="#C85A32"/>
+                <!-- Windows -->
+                <path d="M50,26 L106,26 L106,50 L42,50 Z" fill="#292524"/>
+                <path d="M116,26 L176,26 L176,50 L116,50 Z" fill="#292524"/>
+                <path d="M186,26 L228,26 L246,50 L186,50 Z" fill="#292524"/>
+                <!-- Signature V-Motion Grille & C-Shaped LED -->
+                <polygon points="314,50 330,50 326,80 316,80" fill="#09090B" stroke="#D4AF37" stroke-width="1.5"/>
+                <path d="M306,52 L322,52 L322,64 L310,64" stroke="#FFFBEB" stroke-width="2.5" fill="none"/>
+                <!-- Side Fender Vent -->
+                <rect x="236" y="56" width="16" height="8" rx="2" fill="#D4AF37"/>
+                <!-- Desert Safety Whip -->
+                <line x1="34" y1="32" x2="20" y2="-18" stroke="#D4AF37" stroke-width="2"/>
+                <polygon points="20,-18 40,-12 22,-6" fill="#D4AF37"/>
+                <!-- Wheels -->
+                <g transform="translate(82, 95)">
+                  <circle r="28" fill="#09090B" stroke="#52525B" stroke-width="3"/>
+                  <circle r="15" fill="#18181B" stroke="#C85A32" stroke-width="2"/>
+                  <circle r="5" fill="#D4AF37"/>
+                </g>
+                <g transform="translate(264, 95)">
+                  <circle r="28" fill="#09090B" stroke="#52525B" stroke-width="3"/>
+                  <circle r="15" fill="#18181B" stroke="#C85A32" stroke-width="2"/>
+                  <circle r="5" fill="#D4AF37"/>
+                </g>
+              </g>
+              <rect x="18" y="18" width="225" height="30" rx="8" fill="#0F0D0B" fill-opacity="0.75" stroke="#D4AF37" stroke-opacity="0.4"/>
+              <text x="30" y="38" fill="#F3E5AB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">NISSAN PATROL V8 PLATINUM</text>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-2xl font-bold text-white">Nissan Patrol V8 Platinum</h3>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-terracotta/25 text-amber-300 font-semibold">5.6L V8 400HP</span>
+              </div>
+              <p class="text-stone-400 text-sm leading-relaxed">
+                Built for steep red-dune cresting with Hydraulic Body Motion Control, Bose 13-speaker audio, and wide-stance dune tires for effortless sand flotation.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-4 mt-4 border-t border-sandGold/15 text-xs text-stone-300">
+              <div><span class="text-sandGold font-bold block">5.6L V8</span>560 Nm Torque</div>
+              <div><span class="text-sandGold font-bold block">HBMC</span>Dune Stability</div>
+              <div><span class="text-sandGold font-bold block">VIP Trim</span>Quilted Tan Leather</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Currency Converter (AED & USD ONLY) + Full Trip Calculator Section -->
+  <section id="calculator" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.22em] text-sandGold">Instant Financial &amp; Itinerary Planning</span>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">Dirham ↔ Dollar Converter &amp; Trip Calculator</h2>
+      <p class="text-stone-400 mt-3">
+        Convert seamlessly between UAE Dirhams (AED) and US Dollars (USD), and build your custom safari quote with live vehicle upgrades, child rates, and add-ons.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- LEFT COLUMN (5 cols): Dedicated Two-Currency Converter (AED & USD ONLY) -->
+      <div id="converter-section" class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sandGold">Official Pegged Rate</span>
+            <h3 class="font-serif text-2xl font-bold text-white mt-0.5">AED ↔ USD Converter</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+            2 Currencies Only
+          </span>
+        </div>
+
+        <!-- AED Input Card -->
+        <div class="bg-obsidian/90 border border-sandGold/30 rounded-2xl p-4 focus-within:border-sandGold transition">
+          <div class="flex items-center justify-between text-xs text-stone-400 mb-1.5">
+            <span class="font-semibold text-sandLight flex items-center gap-2">
+              <span class="inline-block w-5 h-3.5 rounded-sm overflow-hidden border border-white/20">
+                <!-- UAE Flag SVG -->
+                <svg viewBox="0 0 24 16" class="w-full h-full">
+                  <rect width="6" height="16" fill="#EF3340"/>
+                  <rect x="6" width="18" height="5.33" fill="#009739"/>
+                  <rect x="6" y="5.33" width="18" height="5.33" fill="#FFFFFF"/>
+                  <rect x="6" y="10.66" width="18" height="5.34" fill="#000000"/>
+                </svg>
+              </span>
+              UAE Dirham (AED)
+            </span>
+            <span>United Arab Emirates</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sandGold font-bold text-lg">AED</span>
+            <input
+              id="conv-aed-input"
+              type="number"
+              min="0"
+              step="any"
+              value="280"
+              oninput="handleCurrencyInput('AED')"
+              class="w-full bg-transparent text-2xl sm:text-3xl font-bold text-white focus:outline-none"
+              placeholder="0.00"
+            />
+          </div>
+        </div>
+
+        <!-- Swap Button Divider -->
+        <div class="flex items-center justify-center -my-3 relative z-10">
+          <button
+            type="button"
+            onclick="swapConverterFocus()"
+            title="Swap AED / USD"
+            class="w-11 h-11 rounded-full bg-sandGold text-obsidian shadow-lg hover:scale-105 active:scale-95 transition flex items-center justify-center border-4 border-charcoal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- USD Input Card -->
+        <div class="bg-obsidian/90 border border-sandGold/30 rounded-2xl p-4 focus-within:border-sandGold transition">
+          <div class="flex items-center justify-between text-xs text-stone-400 mb-1.5">
+            <span class="font-semibold text-sandLight flex items-center gap-2">
+              <span class="inline-block w-5 h-3.5 rounded-sm overflow-hidden border border-white/20">
+                <!-- US Flag SVG -->
+                <svg viewBox="0 0 24 16" class="w-full h-full">
+                  <rect width="24" height="16" fill="#B22234"/>
+                  <rect y="2.3" width="24" height="2.3" fill="#FFFFFF"/>
+                  <rect y="6.9" width="24" height="2.3" fill="#FFFFFF"/>
+                  <rect y="11.5" width="24" height="2.3" fill="#FFFFFF"/>
+                  <rect width="10" height="9" fill="#3C3B6E"/>
+                </svg>
+              </span>
+              US Dollar (USD)
+            </span>
+            <span>United States</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sandGold font-bold text-lg">$</span>
+            <input
+              id="conv-usd-input"
+              type="number"
+              min="0"
+              step="any"
+              value="76.24"
+              oninput="handleCurrencyInput('USD')"
+              class="w-full bg-transparent text-2xl sm:text-3xl font-bold text-white focus:outline-none"
+              placeholder="0.00"
+            />
+          </div>
+        </div>
+
+        <!-- Exchange Rate Info Box -->
+        <div class="mt-5 p-3.5 rounded-xl bg-duneDark/80 border border-sandGold/15 text-xs text-stone-300 space-y-1">
+          <div class="flex justify-between">
+            <span class="text-stone-400">Central Bank Peg:</span>
+            <span class="font-semibold text-sandLight">1 USD = 3.6725 AED</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-400">Inverse Rate:</span>
+            <span class="font-semibold text-sandLight">1 AED = 0.27229 USD</span>
+          </div>
+        </div>
+
+        <!-- Quick Preset Pills -->
+        <div class="mt-5">
+          <span class="text-xs text-stone-400 block mb-2">Quick Safari Amount Presets:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setConverterPreset('AED', 180)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">AED 180</button>
+            <button type="button" onclick="setConverterPreset('AED', 280)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">AED 280</button>
+            <button type="button" onclick="setConverterPreset('AED', 950)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">AED 950</button>
+            <button type="button" onclick="setConverterPreset('USD', 100)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">$100 USD</button>
+            <button type="button" onclick="setConverterPreset('USD', 500)" class="px-3 py-1.5 rounded-lg bg-obsidian border border-sandGold/25 hover:border-sandGold text-xs font-medium text-sandLight transition">$500 USD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (7 cols): Full-Featured Interactive Safari Trip Calculator -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-sandGold/20">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sandGold">Interactive Safari Builder</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">Custom Trip Cost Calculator</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-sandGold/15 text-sandLight border border-sandGold/30">
+            10% Group Discount (6+ Guests)
+          </span>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Step 1: Select Package & Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="calc-package" class="block text-xs font-semibold uppercase tracking-wider text-sandLight mb-2">
+                1. Select Safari Package
+              </label>
+              <select
+                id="calc-package"
+                onchange="recalculateTrip()"
+                class="w-full bg-obsidian border border-sandGold/35 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sandGold"
+              >
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+            <div>
+              <label for="calc-date" class="block text-xs font-semibold uppercase tracking-wider text-sandLight mb-2">
+                2. Preferred Safari Date
+              </label>
+              <input
+                id="calc-date"
+                type="date"
+                onchange="recalculateTrip()"
+                class="w-full bg-obsidian border border-sandGold/35 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sandGold"
+              />
+            </div>
+          </div>
+
+          <!-- Step 2: Vehicle Choice -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-sandLight mb-2">
+              3. Choose 4x4 Vehicle Tier
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="vehicle-tier" value="shared" checked onchange="recalculateTrip()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl bg-obsidian border border-sandGold/25 peer-checked:border-sandGold peer-checked:bg-sandGold/15 transition h-full">
+                  <div class="font-bold text-sm text-white">Shared 4x4 Fleet</div>
+                  <div class="text-xs text-stone-400 mt-0.5">Land Cruiser / Patrol</div>
+                  <div class="text-xs font-semibold text-sandGold mt-2">Included</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="vehicle-tier" value="landcruiser" onchange="recalculateTrip()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl bg-obsidian border border-sandGold/25 peer-checked:border-sandGold peer-checked:bg-sandGold/15 transition h-full">
+                  <div class="font-bold text-sm text-white">Private Land Cruiser</div>
+                  <div class="text-xs text-stone-400 mt-0.5">Exclusive V8 / 300 SUV</div>
+                  <div class="text-xs font-semibold text-sandGold mt-2" data-aed-flat="450">+AED 450 flat</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="vehicle-tier" value="patrol" onchange="recalculateTrip()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl bg-obsidian border border-sandGold/25 peer-checked:border-sandGold peer-checked:bg-sandGold/15 transition h-full">
+                  <div class="font-bold text-sm text-white">Private Nissan Patrol</div>
+                  <div class="text-xs text-stone-400 mt-0.5">5.6L V8 Platinum SUV</div>
+                  <div class="text-xs font-semibold text-sandGold mt-2" data-aed-flat="480">+AED 480 flat</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Guest Counters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-obsidian/90 border border-sandGold/25 rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-white">Adults (10+ yrs)</div>
+                <div class="text-xs text-stone-400">Standard package rate</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="updateGuests('adults', -1)" class="w-9 h-9 rounded-lg bg-duneDark hover:bg-sandGold hover:text-obsidian font-bold text-lg transition">−</button>
+                <span id="calc-adults-count" class="w-6 text-center font-bold text-base">2</span>
+                <button type="button" onclick="updateGuests('adults', 1)" class="w-9 h-9 rounded-lg bg-duneDark hover:bg-sandGold hover:text-obsidian font-bold text-lg transition">+</button>
+              </div>
+            </div>
+
+            <div class="bg-obsidian/90 border border-sandGold/25 rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-white">Children (3–9 yrs)</div>
+                <div class="text-xs text-emerald-400">50% Child Privilege Rate</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="updateGuests('children', -1)" class="w-9 h-9 rounded-lg bg-duneDark hover:bg-sandGold hover:text-obsidian font-bold text-lg transition">−</button>
+                <span id="calc-children-count" class="w-6 text-center font-bold text-base">0</span>
+                <button type="button" onclick="updateGuests('children', 1)" class="w-9 h-9 rounded-lg bg-duneDark hover:bg-sandGold hover:text-obsidian font-bold text-lg transition">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Optional Desert Experiences & Add-ons -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-sandLight mb-2">
+              4. Optional Add-Ons &amp; Upgrades
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian border border-sandGold/20 hover:border-sandGold/50 cursor-pointer transition">
+                <input id="addon-quad" type="checkbox" onchange="recalculateTrip()" class="mt-1 accent-sandGold w-4 h-4" />
+                <div class="text-xs">
+                  <span class="font-bold text-white block">30-Min Red Dune Quad Bike</span>
+                  <span class="text-stone-400">+AED 150 per guest</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian border border-sandGold/20 hover:border-sandGold/50 cursor-pointer transition">
+                <input id="addon-vip-table" type="checkbox" onchange="recalculateTrip()" class="mt-1 accent-sandGold w-4 h-4" />
+                <div class="text-xs">
+                  <span class="font-bold text-white block">VIP Majlis Table Service</span>
+                  <span class="text-stone-400">+AED 120 flat (entire group)</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian border border-sandGold/20 hover:border-sandGold/50 cursor-pointer transition">
+                <input id="addon-photo" type="checkbox" onchange="recalculateTrip()" class="mt-1 accent-sandGold w-4 h-4" />
+                <div class="text-xs">
+                  <span class="font-bold text-white block">Pro Falcon &amp; Sunset Shoot</span>
+                  <span class="text-stone-400">+AED 250 flat (25 edited photos)</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian border border-sandGold/20 hover:border-sandGold/50 cursor-pointer transition">
+                <input id="addon-intercity" type="checkbox" onchange="recalculateTrip()" class="mt-1 accent-sandGold w-4 h-4" />
+                <div class="text-xs">
+                  <span class="font-bold text-white block">Sharjah / Ajman Hotel Pickup</span>
+                  <span class="text-stone-400">+AED 100 flat transfer</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pickup Hotel / Location -->
+          <div>
+            <label for="calc-pickup" class="block text-xs font-semibold uppercase tracking-wider text-sandLight mb-2">
+              5. Dubai Hotel / Residence Pickup Location
+            </label>
+            <input
+              id="calc-pickup"
+              type="text"
+              placeholder="e.g., Atlantis The Royal, Downtown Dubai, Marina..."
+              class="w-full bg-obsidian border border-sandGold/35 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-sandGold"
+            />
+          </div>
+
+          <!-- Live Itemized Summary & Dual-Currency Grand Total -->
+          <div class="rounded-2xl bg-obsidian border border-sandGold/40 p-5 space-y-3">
+            <div class="text-xs uppercase tracking-wider font-bold text-sandGold">Live Estimate Breakdown</div>
+            <div id="calc-breakdown-lines" class="space-y-1.5 text-xs sm:text-sm text-stone-300 border-b border-sandGold/15 pb-3">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <div>
+                <span class="text-xs text-stone-400 block">Estimated Grand Total</span>
+                <div class="flex items-baseline gap-3 mt-0.5">
+                  <span id="calc-total-aed" class="font-serif text-2xl sm:text-3xl font-bold text-sandGold">AED 560</span>
+                  <span class="text-stone-500">/</span>
+                  <span id="calc-total-usd" class="text-lg sm:text-xl font-bold text-emerald-300">$152.48 USD</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="btn-gold px-6 py-3.5 rounded-xl font-bold text-sm shadow-lg whitespace-nowrap"
+              >
+                Reserve This Safari →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-sandGold/20 bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-serif text-lg font-bold gold-gradient-text">DUNE &amp; MAJESTY DUBAI</span>
+        <p class="text-xs text-stone-400 mt-1">Al Awir &amp; Lahbab Desert Conservation Access • Dubai, United Arab Emirates</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-stone-400">
+        <a href="#packages" class="hover:text-sandGold transition">Packages</a>
+        <a href="#fleet" class="hover:text-sandGold transition">Land Cruiser &amp; Patrol Fleet</a>
+        <a href="#converter-section" class="hover:text-sandGold transition">AED ↔ USD</a>
+        <button onclick="openAdminModal()" class="text-sandGold hover:underline font-semibold">Admin Package Studio</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOOKING CONFIRMATION SUMMARY MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-sandGold/50 shadow-2xl relative">
+      <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian text-stone-400 hover:text-white flex items-center justify-center">✕</button>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-3">
+        ✓ Instant Itinerary Generated
+      </div>
+      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Your Dubai Safari Dossier</h3>
+      <p class="text-xs text-stone-400 mt-1">Reference ID: <span id="booking-ref-code" class="text-sandGold font-mono font-bold">DXB-8842</span></p>
+
+      <div id="booking-summary-content" class="mt-5 p-4 rounded-2xl bg-obsidian/90 border border-sandGold/25 text-xs sm:text-sm text-stone-200 space-y-2">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button onclick="copyBookingSummary()" class="btn-gold flex-1 py-3 rounded-xl font-bold text-sm">
+          Copy Booking Summary
+        </button>
+        <button onclick="closeBookingModal()" class="px-5 py-3 rounded-xl border border-sandGold/35 text-stone-300 hover:text-white text-sm font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN PORTAL MODAL (LOGIN + FULL PACKAGE CRUD STUDIO)                 -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="glass-card max-w-5xl w-full rounded-3xl border border-sandGold/45 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Top Bar -->
+      <div class="px-6 py-4 bg-obsidian/90 border-b border-sandGold/25 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-sandGold"></span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Safari Admin Package Studio</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden text-xs px-3 py-1.5 rounded-lg border border-red-400/40 text-red-300 hover:bg-red-500/20">
+            Lock Admin
+          </button>
+          <button onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-duneDark text-stone-300 hover:text-white flex items-center justify-center">✕</button>
+        </div>
+      </div>
+
+      <!-- View 1: Admin PIN Gate -->
+      <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto text-center space-y-5">
+        <div class="w-14 h-14 rounded-2xl bg-sandGold/15 border border-sandGold/40 flex items-center justify-center mx-auto text-sandGold">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="font-serif text-2xl font-bold text-white">Operator Access</h4>
+          <p class="text-xs text-stone-400 mt-1">Enter your operator PIN to create packages, adjust AED pricing, or customize desert artwork.</p>
+          <p class="text-xs text-sandGold mt-2 font-semibold">Demo PIN: <span class="font-mono bg-obsidian px-2 py-0.5 rounded border border-sandGold/30">1234</span></p>
+        </div>
+        <div class="flex gap-2">
+          <input
+            id="admin-pin-input"
+            type="password"
+            maxlength="8"
+            placeholder="Enter PIN (1234)"
+            onkeydown="if(event.key==='Enter') verifyAdminPin()"
+            class="flex-1 bg-obsidian border border-sandGold/40 rounded-xl px-4 py-3 text-center text-lg tracking-widest text-white focus:outline-none focus:border-sandGold"
+          />
+          <button onclick="verifyAdminPin()" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm">
+            Unlock
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: Full Package Management Dashboard -->
+      <div id="admin-dashboard-view" class="hidden p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Form: Create or Edit Package -->
+          <form id="admin-package-form" onsubmit="saveAdminPackage(event)" class="lg:col-span-6 bg-obsidian/90 border border-sandGold/30 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="admin-form-heading" class="font-serif text-xl font-bold text-sandLight">Create New Safari Package</h4>
+              <button type="button" id="admin-cancel-edit-btn" onclick="resetAdminForm()" class="hidden text-xs text-stone-400 hover:text-white underline">
+                Cancel Edit
+              </button>
+            </div>
+            <input type="hidden" id="pkg-edit-id" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-stone-300 mb-1">Package Title *</label>
+                <input id="pkg-title" type="text" required placeholder="e.g., Sunset Platinum Dune Bash" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+              </div>
+              <div>
+                <label class="block text-xs text-stone-300 mb-1">Highlight Badge</label>
+                <input id="pkg-badge" type="text" placeholder="e.g., Best Seller / VIP" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-stone-300 mb-1">Price (AED / Adult) *</label>
+                <input id="pkg-price" type="number" min="1" step="1" required placeholder="320" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+              </div>
+              <div>
+                <label class="block text-xs text-stone-300 mb-1">Duration *</label>
+                <input id="pkg-duration" type="text" required placeholder="6 Hours" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+              </div>
+              <div>
+                <label class="block text-xs text-stone-300 mb-1">Primary 4x4</label>
+                <input id="pkg-vehicle" type="text" placeholder="Land Cruiser / Patrol" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">Safari Description *</label>
+              <textarea id="pkg-desc" rows="2" required placeholder="Describe the dune bashing route, camp hospitality, and highlights..." class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-sandGold"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">Included Highlights (comma-separated) *</label>
+              <input id="pkg-features" type="text" required placeholder="45-Min Red Dune Bashing, Camel Trek, Falcon Photo, 5-Star BBQ Dinner" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sandGold" />
+            </div>
+
+            <!-- Artwork Selector OR Local Image Upload -->
+            <div class="space-y-2 pt-1 border-t border-sandGold/15">
+              <label class="block text-xs font-semibold text-sandLight">Package Visual (Built-in Desert Artwork or Upload Photo)</label>
+              <select id="pkg-art-preset" class="w-full bg-charcoal border border-sandGold/30 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sandGold">
+                <option value="morning">Artwork 1: Morning Red Dunes &amp; White Land Cruiser</option>
+                <option value="sunset">Artwork 2: Royal Sunset Camp &amp; Nissan Patrol</option>
+                <option value="overnight">Artwork 3: Starlit Royal Desert Tent &amp; V8 Convoy</option>
+                <option value="custom">Use Uploaded Custom Photo Below</option>
+              </select>
+              <div class="flex items-center gap-3">
+                <input id="pkg-image-upload" type="file" accept="image/*" onchange="handleAdminImageUpload(event)" class="text-xs text-stone-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sandGold/20 file:text-sandLight hover:file:bg-sandGold/30" />
+              </div>
+              <input type="hidden" id="pkg-custom-dataurl" value="" />
+            </div>
+
+            <button type="submit" class="btn-gold w-full py-3 rounded-xl font-bold text-sm shadow-lg">
+              Save Safari Package
+            </button>
+          </form>
+
+          <!-- Right List: Active Storefront Packages -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-xl font-bold text-white">Active Storefront Packages (<span id="admin-pkg-count">3</span>)</h4>
+              <button type="button" onclick="resetDefaultPackages()" class="text-xs px-3 py-1.5 rounded-lg border border-sandGold/30 text-stone-300 hover:text-sandGold transition">
+                Restore 3 Defaults
+              </button>
+            </div>
+            <p class="text-xs text-stone-400">
+              All changes immediately update the customer storefront cards and the Trip Calculator package dropdown.
+            </p>
+            <div id="admin-packages-list" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Official UAE Dirham <-> US Dollar Exchange Peg
+    const AED_TO_USD = 1 / 3.6725; // ~0.272294
+    const USD_TO_AED = 3.6725;
+
+    let globalCurrency = 'AED'; // 'AED' or 'USD'
+    let guestCounts = { adults: 2, children: 0 };
+    const STORAGE_KEY = 'dune_majesty_packages_v1';
+
+    // Embedded SVG Artworks for Safari Packages (Self-contained, zero external dependencies)
+    const PACKAGE_ARTWORKS = {
+      morning: `
+        <svg viewBox="0 0 600 320" class="w-full h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3876A8"/>
+              <stop offset="60%" stop-color="#E6A96C"/>
+              <stop offset="100%" stop-color="#FCE1A6"/>
+            </linearGradient>
+            <linearGradient id="mDune" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F2A65A"/>
+              <stop offset="100%" stop-color="#B84A24"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="320" fill="url(#mSky)"/>
+          <circle cx="490" cy="75" r="32" fill="#FFFBEB" opacity="0.9"/>
+          <path d="M0,185 Q160,130 340,180 T600,155 L600,320 L0,320 Z" fill="#D46A34"/>
+          <path d="M0,225 C200,175 390,245 600,195 L600,320 L0,320 Z" fill="url(#mDune)"/>
+          <!-- White Land Cruiser Cresting Morning Dune -->
+          <g transform="translate(225, 148) rotate(-8)">
+            <ellipse cx="62" cy="44" rx="58" ry="7" fill="#4A1A0B" opacity="0.5"/>
+            <path d="M10,32 L14,14 Q18,8 28,8 L82,8 Q92,8 99,16 L118,20 L122,35 L10,35 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1"/>
+            <rect x="24" y="12" width="22" height="9" fill="#1E293B"/>
+            <rect x="50" y="12" width="22" height="9" fill="#1E293B"/>
+            <circle cx="30" cy="36" r="10" fill="#18181B"/><circle cx="30" cy="36" r="4" fill="#D4AF37"/>
+            <circle cx="98" cy="36" r="10" fill="#18181B"/><circle cx="98" cy="36" r="4" fill="#D4AF37"/>
+          </g>
+        </svg>
+      `,
+      sunset: `
+        <svg viewBox="0 0 600 320" class="w-full h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22101C"/>
+              <stop offset="50%" stop-color="#A8382B"/>
+              <stop offset="100%" stop-color="#F59E42"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="320" fill="url(#sSky)"/>
+          <circle cx="300" cy="155" r="54" fill="#FDE68A" opacity="0.92"/>
+          <path d="M0,190 Q170,150 350,188 T600,170 L600,320 L0,320 Z" fill="#8C3319"/>
+          <path d="M0,225 C180,195 410,235 600,205 L600,320 L0,320 Z" fill="#4A180D"/>
+          <!-- Arabian Bedouin Tent & Lanterns -->
+          <polygon points="115,212 175,172 235,212" fill="#1C1412" stroke="#D4AF37" stroke-width="1.5"/>
+          <circle cx="175" cy="195" r="6" fill="#FBBF24"/>
+          <!-- Nissan Patrol Silhouette -->
+          <g transform="translate(335, 165) rotate(5)">
+            <path d="M10,32 L14,14 Q18,8 28,8 L82,8 Q92,8 99,16 L118,20 L122,35 L10,35 Z" fill="#181512" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="30" cy="36" r="10" fill="#09090B"/><circle cx="30" cy="36" r="4" fill="#D4AF37"/>
+            <circle cx="98" cy="36" r="10" fill="#09090B"/><circle cx="98" cy="36" r="4" fill="#D4AF37"/>
+          </g>
+        </svg>
+      `,
+      overnight: `
+        <svg viewBox="0 0 600 320" class="w-full h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#090B16"/>
+              <stop offset="65%" stop-color="#1E1B38"/>
+              <stop offset="100%" stop-color="#4A2C2A"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="320" fill="url(#nSky)"/>
+          <!-- Stars & Crescent Moon -->
+          <circle cx="95" cy="52" r="1.8" fill="#FFFBEB"/>
+          <circle cx="185" cy="38" r="1.5" fill="#FDE68A"/>
+          <circle cx="290" cy="64" r="2" fill="#FFFBEB"/>
+          <circle cx="410" cy="42" r="1.6" fill="#FDE68A"/>
+          <circle cx="515" cy="70" r="1.8" fill="#FFFBEB"/>
+          <path d="M485,42 A18,18 0 1,0 505,62 A14,14 0 1,1 485,42 Z" fill="#F3E5AB"/>
+          <!-- Moonlit Dunes -->
+          <path d="M0,195 Q210,155 410,192 T600,175 L600,320 L0,320 Z" fill="#2A1A1F"/>
+          <path d="M0,228 C210,195 390,238 600,208 L600,320 L0,320 Z" fill="#170E11"/>
+          <!-- Glowing Royal Glamping Pavilion -->
+          <polygon points="210,218 295,162 380,218" fill="#291D18" stroke="#D4AF37" stroke-width="2"/>
+          <polygon points="275,218 295,185 315,218" fill="#F59E0B" opacity="0.85"/>
+          <!-- Campfire Glow -->
+          <circle cx="155" cy="222" r="12" fill="#F97316" opacity="0.5"/>
+          <polygon points="150,224 155,210 160,224" fill="#FDE047"/>
+        </svg>
+      `
+    };
+
+    // Default 3 Safari Packages
+    const DEFAULT_PACKAGES = [
+      {
+        id: 'pkg-morning-thrill',
+        title: 'Morning Red Dune Thrill',
+        badge: 'High Adrenaline',
+        priceAED: 180,
+        duration: '4 Hours (08:00 AM)',
+        vehicle: 'Land Cruiser / Patrol 4x4',
+        description: 'Beat the midday heat with an exhilarating morning expedition across Lahbab’s towering crimson sand dunes, complete with sandboarding and camel trekking.',
+        features: [
+          '45-Min High-Dune Bashing in V8 4x4',
+          'Sandboarding Down Red Dune Slopes',
+          'Traditional Arabian Camel Ride',
+          'Chilled Arabic Coffee, Dates & Water'
+        ],
+        artPreset: 'morning',
+        customDataUrl: ''
+      },
+      {
+        id: 'pkg-royal-sunset',
+        title: 'Royal Sunset & Arabian Camp',
+        badge: 'Most Popular',
+        priceAED: 280,
+        duration: '6 Hours (03:00 PM)',
+        vehicle: 'Land Cruiser / Patrol 4x4',
+        description: 'Our signature Dubai desert journey. Watch the sun melt below golden dunes, pose with a majestic falcon, and feast under the stars with live fire & Tanoura shows.',
+        features: [
+          'Sunset Dune Bashing & Photo Stop',
+          'Falconry Interaction & Henna Art',
+          '5-Star International & BBQ Buffet',
+          'Live Tanoura, Belly Dance & Fire Show'
+        ],
+        artPreset: 'sunset',
+        customDataUrl: ''
+      },
+      {
+        id: 'pkg-vip-overnight',
+        title: 'Private V8 VIP Overnight Escape',
+        badge: 'Ultra Luxury',
+        priceAED: 950,
+        duration: '18 Hours (Private)',
+        vehicle: 'Exclusive Private V8 SUV',
+        description: 'Reserved solely for your party in a private Toyota Land Cruiser or Nissan Patrol. Includes sunset & sunrise drives, private Majlis dining, telescope stargazing, and luxury desert tent.',
+        features: [
+          'Private V8 Land Cruiser or Patrol',
+          'Private Majlis Dining & Gourmet BBQ',
+          'Guided Telescope Stargazing Session',
+          'Luxury Desert Tent & Sunrise Breakfast'
+        ],
+        artPreset: 'overnight',
+        customDataUrl: ''
+      }
+    ];
+
+    let safariPackages = [];
+
+    // Initialize Application on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPackagesFromStorage();
+      setDefaultDate();
+      renderPackagesGrid();
+      populateCalculatorSelect();
+      recalculateTrip();
+    });
+
+    function loadPackagesFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            safariPackages = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('LocalStorage unavailable, using default packages.');
+      }
+      safariPackages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+      savePackagesToStorage();
+    }
+
+    function savePackagesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(safariPackages));
+      } catch (e) {
+        showToast('Note: Browser storage full; changes active for this session.', 'warning');
+      }
+    }
+
+    function setDefaultDate() {
+      const dateInput = document.getElementById('calc-date');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+    }
+
+    // Format Price in Selected Currency (AED or USD)
+    function formatDisplayPrice(aedAmount) {
+      if (globalCurrency === 'USD') {
+        const usd = aedAmount * AED_TO_USD;
+        return `$${usd.toFixed(2)} USD`;
+      }
+      return `AED ${Math.round(aedAmount).toLocaleString()}`;
+    }
+
+    // Global Currency Switcher (AED <-> USD)
+    function setGlobalCurrency(curr) {
+      globalCurrency = curr;
+      const btnAed = document.getElementById('global-curr-aed');
+      const btnUsd = document.getElementById('global-curr-usd');
+
+      if (curr === 'AED') {
+        btnAed.className = 'px-2.5 py-1 rounded-full bg-sandGold text-obsidian transition';
+        btnUsd.className = 'px-2.5 py-1 rounded-full text-stone-300 hover:text-white transition';
+      } else {
+        btnUsd.className = 'px-2.5 py-1 rounded-full bg-sandGold text-obsidian transition';
+        btnAed.className = 'px-2.5 py-1 rounded-full text-stone-300 hover:text-white transition';
+      }
+
+      // Update vehicle flat fee labels
+      document.querySelectorAll('[data-aed-flat]').forEach(el => {
+        const flatAed = parseFloat(el.getAttribute('data-aed-flat'));
+        el.textContent = `+${formatDisplayPrice(flatAed)} flat`;
+      });
+
+      renderPackagesGrid();
+      populateCalculatorSelect();
+      recalculateTrip();
+    }
+
+    // Render Storefront Safari Package Cards
+    function renderPackagesGrid() {
+      const grid = document.getElementById('packages-grid');
+      if (!grid) return;
+
+      grid.innerHTML = safariPackages.map((pkg, idx) => {
+        const isPopular = pkg.badge && pkg.badge.toLowerCase().includes('popular');
+        const visualHtml = (pkg.artPreset === 'custom' && pkg.customDataUrl)
+          ? `<img src="${pkg.customDataUrl}" alt="${escapeHtml(pkg.title)}" class="w-full h-48 object-cover block" />`
+          : (PACKAGE_ARTWORKS[pkg.artPreset] || PACKAGE_ARTWORKS.sunset);
+
+        const featuresHtml = (pkg.features || []).map(feat => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-stone-300">
+            <span class="text-sandGold font-bold mt-0.5">✦</span>
+            <span>${escapeHtml(feat)}</span>
+          </li>
+        `).join('');
+
+        const secondaryCurrencyNote = globalCurrency === 'AED'
+          ? `≈ $${(pkg.priceAED * AED_TO_USD).toFixed(2)} USD`
+          : `≈ AED ${Math.round(pkg.priceAED)}`;
+
+        return `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition duration-300 hover:-translate-y-1.5 ${isPopular ? 'ring-2 ring-sandGold shadow-2xl shadow-sandGold/15' : ''}">
+            <div>
+              <!-- Visual Header -->
+              <div class="relative overflow-hidden border-b border-sandGold/20">
+                ${visualHtml}
+                ${pkg.badge ? `
+                  <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${isPopular ? 'bg-sandGold text-obsidian' : 'bg-obsidian/85 text-sandLight border border-sandGold/40'}">
+                    ${escapeHtml(pkg.badge)}
+                  </span>
+                ` : ''}
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian/85 text-[11px] font-medium text-stone-200 border border-white/10">
+                  ${escapeHtml(pkg.duration)}
+                </span>
+              </div>
+
+              <!-- Content -->
+              <div class="p-6">
+                <div class="text-[11px] uppercase tracking-wider text-sandGold font-semibold mb-1">
+                  ${escapeHtml(pkg.vehicle || '4x4 Desert Fleet')}
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-white">${escapeHtml(pkg.title)}</h3>
+                <p class="text-stone-400 text-xs sm:text-sm mt-2.5 leading-relaxed">
+                  ${escapeHtml(pkg.description)}
+                </p>
+
+                <ul class="mt-5 pt-4 border-t border-sandGold/15 space-y-2">
+                  ${featuresHtml}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Pricing & Action Footer -->
+            <div class="px-6 pb-6 pt-3">
+              <div class="flex items-end justify-between mb-4 bg-obsidian/70 p-3.5 rounded-2xl border border-sandGold/20">
+                <div>
+                  <span class="text-[11px] text-stone-400 block">Per Adult Guest</span>
+                  <span class="font-serif text-2xl font-bold text-sandGold">${formatDisplayPrice(pkg.priceAED)}</span>
+                </div>
+                <span class="text-xs text-stone-400 font-medium">${secondaryCurrencyNote}</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="selectPackageInCalculator('${pkg.id}')"
+                class="w-full py-3 rounded-xl font-bold text-sm transition ${isPopular ? 'btn-gold' : 'bg-duneDark hover:bg-sandGold hover:text-obsidian text-sandLight border border-sandGold/35'}"
+              >
+                Select in Trip Calculator
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectPackageInCalculator(pkgId) {
+      const select = document.getElementById('calc-package');
+      if (select) {
+        select.value = pkgId;
+        recalculateTrip();
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        showToast('Package loaded into Trip Calculator!');
+      }
+    }
+
+    // =========================================================================
+    // TWO-CURRENCY CONVERTER (AED & USD ONLY)
+    // =========================================================================
+    function handleCurrencyInput(sourceCurrency) {
+      const aedInput = document.getElementById('conv-aed-input');
+      const usdInput = document.getElementById('conv-usd-input');
+
+      if (sourceCurrency === 'AED') {
+        const aedVal = parseFloat(aedInput.value);
+        if (isNaN(aedVal) || aedVal < 0) {
+          usdInput.value = '';
+          return;
+        }
+        usdInput.value = (aedVal * AED_TO_USD).toFixed(2);
+      } else {
+        const usdVal = parseFloat(usdInput.value);
+        if (isNaN(usdVal) || usdVal < 0) {
+          aedInput.value = '';
+          return;
+        }
+        aedInput.value = (usdVal * USD_TO_AED).toFixed(2);
+      }
+    }
+
+    function setConverterPreset(currency, amount) {
+      const aedInput = document.getElementById('conv-aed-input');
+      const usdInput = document.getElementById('conv-usd-input');
+      if (currency === 'AED') {
+        aedInput.value = amount;
+        handleCurrencyInput('AED');
+      } else {
+        usdInput.value = amount;
+        handleCurrencyInput('USD');
+      }
+    }
+
+    function swapConverterFocus() {
+      const aedInput = document.getElementById('conv-aed-input');
+      const usdInput = document.getElementById('conv-usd-input');
+      const currentAed = parseFloat(aedInput.value) || 0;
+      // Swap values logically: take current AED numeric value as USD and convert
+      usdInput.value = currentAed;
+      handleCurrencyInput('USD');
+      showToast('Swapped AED ↔ USD input values');
+    }
+
+    // =========================================================================
+    // INTERACTIVE TRIP CALCULATOR
+    // =========================================================================
+    function populateCalculatorSelect() {
+      const select = document.getElementById('calc-package');
+      if (!select) return;
+      const prevVal = select.value;
+
+      select.innerHTML = safariPackages.map(pkg => `
+        <option value="${pkg.id}">
+          ${escapeHtml(pkg.title)} (${formatDisplayPrice(pkg.priceAED)}/adult)
+        </option>
+      `).join('');
+
+      if (prevVal && safariPackages.some(p => p.id === prevVal)) {
+        select.value = prevVal;
+      }
+    }
+
+    function updateGuests(type, delta) {
+      if (type === 'adults') {
+        guestCounts.adults = Math.max(1, Math.min(30, guestCounts.adults + delta));
+        document.getElementById('calc-adults-count').textContent = guestCounts.adults;
+      } else {
+        guestCounts.children = Math.max(0, Math.min(20, guestCounts.children + delta));
+        document.getElementById('calc-children-count').textContent = guestCounts.children;
+      }
+      recalculateTrip();
+    }
+
+    function getTripCalculationData() {
+      const select = document.getElementById('calc-package');
+      const selectedPkg = safariPackages.find(p => p.id === select?.value) || safariPackages[0];
+      const baseRateAED = Number(selectedPkg?.priceAED || 0);
+
+      const adults = guestCounts.adults;
+      const children = guestCounts.children;
+      const totalGuests = adults + children;
+
+      const adultsSubtotalAED = adults * baseRateAED;
+      const childrenSubtotalAED = children * (baseRateAED * 0.5);
+
+      // Vehicle Upgrade
+      const vehicleTier = document.querySelector('input[name="vehicle-tier"]:checked')?.value || 'shared';
+      let vehicleCostAED = 0;
+      let vehicleLabel = 'Shared 4x4 Fleet (Land Cruiser / Patrol)';
+      if (vehicleTier === 'landcruiser') {
+        vehicleCostAED = 450;
+        vehicleLabel = 'Private Toyota Land Cruiser V8 / 300';
+      } else if (vehicleTier === 'patrol') {
+        vehicleCostAED = 480;
+        vehicleLabel = 'Private Nissan Patrol V8 Platinum';
+      }
+
+      // Add-ons
+      const addons = [];
+      let addonsTotalAED = 0;
+
+      if (document.getElementById('addon-quad')?.checked) {
+        const cost = 150 * totalGuests;
+        addonsTotalAED += cost;
+        addons.push({ label: `30-Min Quad Bike (${totalGuests} guests)`, costAED: cost });
+      }
+      if (document.getElementById('addon-vip-table')?.checked) {
+        addonsTotalAED += 120;
+        addons.push({ label: 'VIP Majlis Table Service', costAED: 120 });
+      }
+      if (document.getElementById('addon-photo')?.checked) {
+        addonsTotalAED += 250;
+        addons.push({ label: 'Pro Falcon & Sunset Photoshoot', costAED: 250 });
+      }
+      if (document.getElementById('addon-intercity')?.checked) {
+        addonsTotalAED += 100;
+        addons.push({ label: 'Sharjah / Ajman Hotel Transfer', costAED: 100 });
+      }
+
+      const rawSubtotalAED = adultsSubtotalAED + childrenSubtotalAED + vehicleCostAED + addonsTotalAED;
+      const groupDiscountAED = totalGuests >= 6 ? rawSubtotalAED * 0.10 : 0;
+      const grandTotalAED = rawSubtotalAED - groupDiscountAED;
+      const grandTotalUSD = grandTotalAED * AED_TO_USD;
+
+      return {
+        selectedPkg,
+        adults,
+        children,
+        totalGuests,
+        adultsSubtotalAED,
+        childrenSubtotalAED,
+        vehicleLabel,
+        vehicleCostAED,
+        addons,
+        groupDiscountAED,
+        grandTotalAED,
+        grandTotalUSD,
+        date: document.getElementById('calc-date')?.value || 'Flexible Date',
+        pickup: document.getElementById('calc-pickup')?.value?.trim() || 'Dubai Central Hotel (To be confirmed)'
+      };
+    }
+
+    function recalculateTrip() {
+      const data = getTripCalculationData();
+      const linesEl = document.getElementById('calc-breakdown-lines');
+      if (!linesEl) return;
+
+      let linesHtml = `
+        <div class="flex justify-between">
+          <span>${escapeHtml(data.selectedPkg.title)} (${data.adults} Adult${data.adults > 1 ? 's' : ''})</span>
+          <span class="font-semibold text-white">${formatDisplayPrice(data.adultsSubtotalAED)}</span>
+        </div>
+      `;
+
+      if (data.children > 0) {
+        linesHtml += `
+          <div class="flex justify-between">
+            <span>Children 50% Rate (${data.children} Child${data.children > 1 ? 'ren' : ''})</span>
+            <span class="font-semibold text-white">${formatDisplayPrice(data.childrenSubtotalAED)}</span>
+          </div>
+        `;
+      }
+
+      if (data.vehicleCostAED > 0) {
+        linesHtml += `
+          <div class="flex justify-between">
+            <span>${escapeHtml(data.vehicleLabel)}</span>
+            <span class="font-semibold text-white">+${formatDisplayPrice(data.vehicleCostAED)}</span>
+          </div>
+        `;
+      }
+
+      data.addons.forEach(addon => {
+        linesHtml += `
+          <div class="flex justify-between">
+            <span>${escapeHtml(addon.label)}</span>
+            <span class="font-semibold text-white">+${formatDisplayPrice(addon.costAED)}</span>
+          </div>
+        `;
+      });
+
+      if (data.groupDiscountAED > 0) {
+        linesHtml += `
+          <div class="flex justify-between text-emerald-400 font-semibold">
+            <span>10% Royal Group Privilege (${data.totalGuests} Guests)</span>
+            <span>-${formatDisplayPrice(data.groupDiscountAED)}</span>
+          </div>
+        `;
+      }
+
+      linesEl.innerHTML = linesHtml;
+
+      document.getElementById('calc-total-aed').textContent = `AED ${Math.round(data.grandTotalAED).toLocaleString()}`;
+      document.getElementById('calc-total-usd').textContent = `$${data.grandTotalUSD.toFixed(2)} USD`;
+
+      // Sync Converter inputs with calculated trip total for convenience
+      const aedInput = document.getElementById('conv-aed-input');
+      const usdInput = document.getElementById('conv-usd-input');
+      if (aedInput && usdInput) {
+        aedInput.value = Math.round(data.grandTotalAED);
+        usdInput.value = data.grandTotalUSD.toFixed(2);
+      }
+    }
+
+    // =========================================================================
+    // BOOKING MODAL & CLIPBOARD SUMMARY
+    // =========================================================================
+    function openBookingModal() {
+      const data = getTripCalculationData();
+      const refCode = 'DXB-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('booking-ref-code').textContent = refCode;
+
+      const addonsText = data.addons.length > 0
+        ? data.addons.map(a => a.label).join(', ')
+        : 'None';
+
+      document.getElementById('booking-summary-content').innerHTML = `
+        <div class="flex justify-between border-b border-white/10 pb-1.5">
+          <span class="text-stone-400">Package:</span>
+          <span class="font-bold text-sandLight">${escapeHtml(data.selectedPkg.title)}</span>
+        </div>
+        <div class="flex justify-between border-b border-white/10 pb-1.5">
+          <span class="text-stone-400">Safari Date:</span>
+          <span class="font-semibold">${escapeHtml(data.date)}</span>
+        </div>
+        <div class="flex justify-between border-b border-white/10 pb-1.5">
+          <span class="text-stone-400">Guests:</span>
+          <span class="font-semibold">${data.adults} Adults, ${data.children} Children</span>
+        </div>
+        <div class="flex justify-between border-b border-white/10 pb-1.5">
+          <span class="text-stone-400">4x4 Fleet:</span>
+          <span class="font-semibold">${escapeHtml(data.vehicleLabel)}</span>
+        </div>
+        <div class="flex justify-between border-b border-white/10 pb-1.5">
+          <span class="text-stone-400">Add-ons:</span>
+          <span class="font-semibold text-right max-w-[60%]">${escapeHtml(addonsText)}</span>
+        </div>
+        <div class="flex justify-between border-b border-white/10 pb-1.5">
+          <span class="text-stone-400">Pickup Point:</span>
+          <span class="font-semibold text-right max-w-[60%]">${escapeHtml(data.pickup)}</span>
+        </div>
+        <div class="flex justify-between pt-2 text-base">
+          <span class="font-bold text-white">Total Payable:</span>
+          <span class="font-bold text-sandGold">AED ${Math.round(data.grandTotalAED).toLocaleString()} ($${data.grandTotalUSD.toFixed(2)} USD)</span>
+        </div>
+      `;
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyBookingSummary() {
+      const ref = document.getElementById('booking-ref-code').textContent;
+      const data = getTripCalculationData();
+      const summaryText = [
+        `DUNE & MAJESTY DUBAI SAFARI RESERVATION (${ref})`,
+        `Package: ${data.selectedPkg.title}`,
+        `Date: ${data.date}`,
+        `Guests: ${data.adults} Adults, ${data.children} Children`,
+        `Vehicle: ${data.vehicleLabel}`,
+        `Pickup: ${data.pickup}`,
+        `Total: AED ${Math.round(data.grandTotalAED)} / $${data.grandTotalUSD.toFixed(2)} USD`
+      ].join('\n');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summaryText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      showToast('Safari reservation summary copied to clipboard!');
+    }
+
+    // =========================================================================
+    // ADMIN PORTAL (PIN AUTH + CREATE / EDIT / DELETE PACKAGES)
+    // =========================================================================
+    let isAdminUnlocked = false;
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      syncAdminView();
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === '1234') {
+        isAdminUnlocked = true;
+        document.getElementById('admin-pin-input').value = '';
+        syncAdminView();
+        showToast('Admin Package Studio unlocked');
+      } else {
+        showToast('Invalid PIN. Use demo PIN: 1234', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      syncAdminView();
+      showToast('Admin session locked');
+    }
+
+    function syncAdminView() {
+      const loginView = document.getElementById('admin-login-view');
+      const dashView = document.getElementById('admin-dashboard-view');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+
+      if (isAdminUnlocked) {
+        loginView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        renderAdminPackagesList();
+      } else {
+        loginView.classList.remove('hidden');
+        dashView.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+      }
+    }
+
+    function handleAdminImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('pkg-custom-dataurl').value = e.target.result;
+        document.getElementById('pkg-art-preset').value = 'custom';
+        showToast('Custom desert image attached!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminPackage(event) {
+      event.preventDefault();
+      const editId = document.getElementById('pkg-edit-id').value;
+      const title = document.getElementById('pkg-title').value.trim();
+      const badge = document.getElementById('pkg-badge').value.trim();
+      const priceAED = parseFloat(document.getElementById('pkg-price').value);
+      const duration = document.getElementById('pkg-duration').value.trim();
+      const vehicle = document.getElementById('pkg-vehicle').value.trim() || 'Land Cruiser / Patrol 4x4';
+      const description = document.getElementById('pkg-desc').value.trim();
+      const featuresRaw = document.getElementById('pkg-features').value;
+      const features = featuresRaw.split(',').map(f => f.trim()).filter(Boolean);
+      const artPreset = document.getElementById('pkg-art-preset').value;
+      const customDataUrl = document.getElementById('pkg-custom-dataurl').value;
+
+      if (!title || isNaN(priceAED) || priceAED <= 0) {
+        showToast('Please provide a valid title and AED price.', 'error');
+        return;
+      }
+
+      if (editId) {
+        const index = safariPackages.findIndex(p => p.id === editId);
+        if (index !== -1) {
+          safariPackages[index] = {
+            ...safariPackages[index],
+            title,
+            badge,
+            priceAED,
+            duration,
+            vehicle,
+            description,
+            features,
+            artPreset,
+            customDataUrl: artPreset === 'custom' ? (customDataUrl || safariPackages[index].customDataUrl) : ''
+          };
+          showToast(`Updated "${title}"`);
+        }
+      } else {
+        const newPkg = {
+          id: 'pkg-' + Date.now(),
+          title,
+          badge,
+          priceAED,
+          duration,
+          vehicle,
+          description,
+          features,
+          artPreset,
+          customDataUrl: artPreset === 'custom' ? customDataUrl : ''
+        };
+        safariPackages.push(newPkg);
+        showToast(`Added new package "${title}"`);
+      }
+
+      savePackagesToStorage();
+      resetAdminForm();
+      renderAdminPackagesList();
+      renderPackagesGrid();
+      populateCalculatorSelect();
+      recalculateTrip();
+    }
+
+    function editAdminPackage(pkgId) {
+      const pkg = safariPackages.find(p => p.id === pkgId);
+      if (!pkg) return;
+
+      document.getElementById('pkg-edit-id').value = pkg.id;
+      document.getElementById('pkg-title').value = pkg.title;
+      document.getElementById('pkg-badge').value = pkg.badge || '';
+      document.getElementById('pkg-price').value = pkg.priceAED;
+      document.getElementById('pkg-duration').value = pkg.duration;
+      document.getElementById('pkg-vehicle').value = pkg.vehicle || '';
+      document.getElementById('pkg-desc').value = pkg.description;
+      document.getElementById('pkg-features').value = (pkg.features || []).join(', ');
+      document.getElementById('pkg-art-preset').value = pkg.artPreset || 'sunset';
+      document.getElementById('pkg-custom-dataurl').value = pkg.customDataUrl || '';
+
+      document.getElementById('admin-form-heading').textContent = 'Edit Safari Package';
+      document.getElementById('admin-cancel-edit-btn').classList.remove('hidden');
+    }
+
+    function deleteAdminPackage(pkgId) {
+      if (safariPackages.length <= 1) {
+        showToast('At least one safari package must remain active.', 'error');
+        return;
+      }
+      safariPackages = safariPackages.filter(p => p.id !== pkgId);
+      savePackagesToStorage();
+      renderAdminPackagesList();
+      renderPackagesGrid();
+      populateCalculatorSelect();
+      recalculateTrip();
+      showToast('Safari package deleted');
+    }
+
+    function resetAdminForm() {
+      document.getElementById('admin-package-form').reset();
+      document.getElementById('pkg-edit-id').value = '';
+      document.getElementById('pkg-custom-dataurl').value = '';
+      document.getElementById('admin-form-heading').textContent = 'Create New Safari Package';
+      document.getElementById('admin-cancel-edit-btn').classList.add('hidden');
+    }
+
+    function resetDefaultPackages() {
+      safariPackages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+      savePackagesToStorage();
+      resetAdminForm();
+      renderAdminPackagesList();
+      renderPackagesGrid();
+      populateCalculatorSelect();
+      recalculateTrip();
+      showToast('Restored 3 default Dubai safari packages');
+    }
+
+    function renderAdminPackagesList() {
+      const listEl = document.getElementById('admin-packages-list');
+      const countEl = document.getElementById('admin-pkg-count');
+      if (countEl) countEl.textContent = safariPackages.length;
+      if (!listEl) return;
+
+      listEl.innerHTML = safariPackages.map(pkg => `
+        <div class="p-4 rounded-2xl bg-obsidian border border-sandGold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-sm">${escapeHtml(pkg.title)}</span>
+              ${pkg.badge ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sandGold/20 text-sandGold font-semibold">${escapeHtml(pkg.badge)}</span>` : ''}
+            </div>
+            <div class="text-xs text-stone-400 mt-1">
+              <span class="text-sandLight font-semibold">AED ${pkg.priceAED}</span> ($${(pkg.priceAED * AED_TO_USD).toFixed(2)} USD) • ${escapeHtml(pkg.duration)}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="editAdminPackage('${pkg.id}')" class="px-3 py-1.5 rounded-lg bg-duneDark hover:bg-sandGold hover:text-obsidian text-xs font-semibold text-sandLight transition">
+              Edit
+            </button>
+            <button type="button" onclick="deleteAdminPackage('${pkg.id}')" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-600 text-xs font-semibold text-red-200 hover:text-white transition">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // UTILITIES (HTML ESCAPE & CUSTOM TOAST NOTIFICATIONS)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const borderClass = type === 'error' ? 'border-red-500 text-red-200' : 'border-sandGold text-sandLight';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl bg-obsidian/95 border ${borderClass} shadow-2xl text-xs sm:text-sm font-medium transition transform duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
